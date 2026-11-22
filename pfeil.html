@@ -10,6 +10,7 @@
       padding: 0;
       background: transparent;
     }
+
     body {
       display: flex;
       align-items: center;
@@ -17,6 +18,7 @@
       font-family: Arial, sans-serif;
       font-weight: 800;
     }
+
     #anzeige {
       display: inline-flex;
       align-items: center;
@@ -28,20 +30,38 @@
 </head>
 <body>
   <div id="anzeige"></div>
+
   <script>
     const params = new URLSearchParams(location.search);
     const richtung = params.get("richtung") || "—";
     const zahl = params.get("zahl") || "0";
-    const farbe = params.get("farbe") || "gruen";
+    const farbe = params.get("farbe") || "";
 
     const farben = {
-      gruen: "#22c55e",
-      rot: "#ef4444",
-      grau: "#9ca3af"
+      gruen: "#22C55E",
+      rot: "#EF4444",
+      grau: "#FFFFFF",
+      weiss: "#FFFFFF"
     };
 
     const el = document.getElementById("anzeige");
-    el.style.color = farben[farbe.toLowerCase()] || farbe;
+
+    let zielFarbe;
+
+    if (richtung === "▲" || richtung === "△") {
+      zielFarbe = "#22C55E";
+    } else if (richtung === "▼" || richtung === "▽") {
+      zielFarbe = "#EF4444";
+    } else {
+      zielFarbe = "#FFFFFF";
+    }
+
+    // Explizite Farbangabe hat Vorrang
+    if (farbe) {
+      zielFarbe = farben[farbe.toLowerCase()] || farbe;
+    }
+
+    el.style.color = zielFarbe;
     el.textContent = richtung + (richtung === "—" ? "" : zahl);
   </script>
 </body>
