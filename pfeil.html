@@ -62,7 +62,9 @@
     }
 
     el.style.color = zielFarbe;
-    el.textContent = richtung + (richtung === "—" ? "" : zahl);
+    el.textContent = Richtung === "—" ? "●" : Richtung + Zahl;
+    el.style.fontSize = Richtung === "—" ? "11px" : "28px";
+
   </script>
 </body>
 </html>
